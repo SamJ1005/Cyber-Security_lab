@@ -3,41 +3,37 @@ import java.util.Scanner;
 public class CaesarCipher {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        String alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", cipher = "", detxt = "";
 
-        char alp;
-        int val;
-        String Cipher = "";
+        // for (int i = 0; i < 26; i++)
+        // System.out.print(alpha.charAt(i) + "=" + i + " ");
 
-        for (alp = 'A'; alp <= 'Z'; alp++) {
-            val = alp - 'A';
-            System.out.print(alp + "=" + val + " ");
-        }
-
-        System.out.print("\nEnter the Plaintext: ");
-        String p = sc.nextLine().toUpperCase();
+        System.out.print("Enter the Plaintext: ");
+        String txt = sc.nextLine();
         System.out.print("Enter Key Value: ");
         int key = sc.nextInt();
 
-        for (int i = 0; i < p.length(); i++) {
-            char ch = p.charAt(i);
-            int P = ch - 'A';
-            int c = (P + key) % 26;
-            char enChar = (char) (c + 'A');
-            Cipher = Cipher + enChar;
+        for (int i = 0; i < txt.length(); i++) {
+            char ch = txt.charAt(i);
+            for (int j = 0; j < 26; j++) {
+                if (alpha.charAt(j) == ch) {
+                    cipher += alpha.charAt((j + key) % 26);
+                    break;
+                }
+            }
         }
+        System.out.println("Encrypted text:" + cipher);
 
-        System.out.println("Encrypted text:" + Cipher);
-        String decryptText = "";
-
-        for (int i = 0; i < Cipher.length(); i++) {
-            char ch = Cipher.charAt(i);
-            int c = ch - 'A';
-            int d = (c - key + 26) % 26;
-            char decrypt = (char) (d + 'A');
-            decryptText = decryptText + decrypt;
+        for (int i = 0; i < cipher.length(); i++) {
+            char ch = cipher.charAt(i);
+            for (int j = 0; j < 26; j++) {
+                if (alpha.charAt(j) == ch) {
+                    detxt += alpha.charAt((j - key + 26) % 26);
+                    break;
+                }
+            }
         }
-
-        System.out.println("Decrypted Text:" + decryptText);
+        System.out.println("Decrypted Text:" + detxt);
         sc.close();
     }
 }
