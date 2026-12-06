@@ -9,6 +9,7 @@ public class PlayfairCipher {
 
         System.out.print("Enter keyword: ");
         String source = sc.nextLine() + alpha;
+
         for (int i = 0; i < source.length() && count < 25; i++) {
             char ch = source.charAt(i);
             if (ch == 'J')
@@ -29,6 +30,7 @@ public class PlayfairCipher {
 
         System.out.print("Enter plaintext: ");
         String txt = sc.nextLine(), clean = "", prepared = "";
+
         for (int i = 0; i < txt.length(); i++) {
             char ch = txt.charAt(i);
             if (ch == 'J')
@@ -37,6 +39,7 @@ public class PlayfairCipher {
                 if (alpha.charAt(j) == ch)
                     clean += ch;
         }
+        
         for (int i = 0; i < clean.length();) {
             char a = clean.charAt(i);
             if (i + 1 < clean.length() && a != clean.charAt(i + 1)) {
