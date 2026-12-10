@@ -32,11 +32,11 @@ public class HillCipher {
             if ((det * x) % 26 == 1)
                 detInv = x;
 
-        // if (detInv == -1) {
-        //     System.out.println("Invalid key! Determinant (" + det + ") has no inverse mod 26.");
-        //     sc.close();
-        //     return;
-        // }
+        if (detInv == -1) {
+            System.out.println("Invalid key! Determinant (" + det + ") has no inverse mod 26.");
+            sc.close();
+            return;
+        }
 
         // Adjugate matrix Adj(K) and K^-1 = (1/|K|) * Adj(K) mod 26
         int[][] adj = new int[3][3];
