@@ -3,57 +3,66 @@ import java.util.Scanner;
 public class PlayfairCipher {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        String upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
         String alpha = "ABCDEFGHIKLMNOPQRSTUVWXYZ";
         char[][] matrix = new char[5][5];
         int count = 0;
 
         System.out.print("Enter keyword: ");
-        String source = sc.nextLine() + alpha;
+        String keywd = sc.nextLine() + alpha;
 
-        for (int i = 0; i < source.length() && count < 25; i++) {
-            char ch = source.charAt(i);
-            if (ch == 'J')
-                ch = 'I';
+        for (int i = 0; i < keywd.length() && count < 25; i++) {
+            char ch = keywd.charAt(i);
+            char cell = (ch == 'J') ? 'I' : ch;
             boolean isAlpha = false, found = false;
             for (int j = 0; j < 25; j++)
-                if (alpha.charAt(j) == ch)
+                if (alpha.charAt(j) == cell)
                     isAlpha = true;
             for (int r = 0; r < 5; r++)
                 for (int c = 0; c < 5; c++)
-                    if (matrix[r][c] == ch)
+                    if (matrix[r][c] == cell)
                         found = true;
             if (isAlpha && !found) {
-                matrix[count / 5][count % 5] = ch;
+                matrix[count / 5][count % 5] = cell;
                 count++;
             }
         }
 
-        System.out.print("Enter plaintext: ");
-        String txt = sc.nextLine(), clean = "", prepared = "";
-
-        for (int i = 0; i < txt.length(); i++) {
-            char ch = txt.charAt(i);
-            if (ch == 'J')
-                ch = 'I';
-            for (int j = 0; j < 25; j++)
-                if (alpha.charAt(j) == ch)
-                    clean += ch;
+        System.out.println("\n5x5 Key Matrix:");
+        for (int r = 0; r < 5; r++) {
+            for (int c = 0; c < 5; c++) {
+                if (matrix[r][c] == 'I')
+                    System.out.print("I/J ");
+                else
+                    System.out.print(matrix[r][c] + "   ");
+            }
+            System.out.println();
         }
-        
-        for (int i = 0; i < clean.length();) {
-            char a = clean.charAt(i);
-            if (i + 1 < clean.length() && a != clean.charAt(i + 1)) {
-                prepared += "" + a + clean.charAt(i + 1);
+
+        System.out.print("\nEnter plaintext: ");
+        String plntxt = sc.nextLine();
+        String text = "", pairtxt = "", encrypted = "", decrypted = "";
+
+        for (int i = 0; i < plntxt.length(); i++) {
+            char ch = plntxt.charAt(i);
+            for (int j = 0; j < 26; j++)
+                if (upper.charAt(j) == ch)
+                    text += ch;
+        }
+        for (int i = 0; i < text.length();) {
+            char a = text.charAt(i);
+            if (i + 1 < text.length() && a != text.charAt(i + 1)) {
+                pairtxt += "" + a + text.charAt(i + 1);
                 i += 2;
             } else {
-                prepared += "" + a + 'X';
+                pairtxt += "" + a + 'X';
                 i++;
             }
         }
 
-        String encrypted = "";
-        for (int i = 0; i < prepared.length(); i += 2) {
-            char a = prepared.charAt(i), b = prepared.charAt(i + 1);
+        for (int i = 0; i < pairtxt.length(); i += 2) {
+            char fa = pairtxt.charAt(i), fb = pairtxt.charAt(i + 1);
+            char a = (fa == 'J') ? 'I' : fa, b = (fb == 'J') ? 'I' : fb;
             int r1 = 0, c1 = 0, r2 = 0, c2 = 0;
             for (int r = 0; r < 5; r++)
                 for (int c = 0; c < 5; c++) {
@@ -74,9 +83,9 @@ public class PlayfairCipher {
                 encrypted += "" + matrix[r1][c2] + matrix[r2][c1];
         }
 
-        String decrypted = "";
         for (int i = 0; i < encrypted.length(); i += 2) {
-            char a = encrypted.charAt(i), b = encrypted.charAt(i + 1);
+            char fa = encrypted.charAt(i), fb = encrypted.charAt(i + 1);
+            char a = (fa == 'J') ? 'I' : fa, b = (fb == 'J') ? 'I' : fb;
             int r1 = 0, c1 = 0, r2 = 0, c2 = 0;
             for (int r = 0; r < 5; r++)
                 for (int c = 0; c < 5; c++) {
@@ -97,7 +106,7 @@ public class PlayfairCipher {
                 decrypted += "" + matrix[r1][c2] + matrix[r2][c1];
         }
 
-        System.out.println("Prepared text: " + prepared);
+        System.out.println("\nPlain paired text: " + pairtxt);
         System.out.println("Encrypted text: " + encrypted);
         System.out.println("Decrypted text: " + decrypted);
         sc.close();
